@@ -115,9 +115,6 @@ def criar_rede(classe_rede):
 
     return classe_rede(grafo)
 
-
-
-
 def bfs(rede, origem):
     if not rede.grafo.tem_vertice(origem) or not rede.esta_disponivel(origem):
         return {}
