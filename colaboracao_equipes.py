@@ -1,3 +1,53 @@
+class No:
+    def __init__(self, valor, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
+class Pilha:
+    def __init__(self):
+        self.topo = None
+
+    def esta_vazia(self):
+        return self.topo is None
+
+    def empilhar(self, valor):
+        self.topo = No(valor, self.topo)
+
+    def desempilhar(self):
+        if self.esta_vazia():
+            raise IndexError("Pilha vazia")
+        valor = self.topo.valor
+        self.topo = self.topo.proximo
+        return valor
+
+
+class Fila:
+    def __init__(self):
+        self.inicio = None
+        self.fim = None
+
+    def esta_vazia(self):
+        return self.inicio is None
+
+    def enfileirar(self, valor):
+        novo = No(valor)
+        if self.esta_vazia():
+            self.inicio = novo
+        else:
+            self.fim.proximo = novo
+        self.fim = novo
+
+    def desenfileirar(self):
+        if self.esta_vazia():
+            raise IndexError("Fila vazia")
+        valor = self.inicio.valor
+        self.inicio = self.inicio.proximo
+        if self.inicio is None:
+            self.fim = None
+        return valor
+
+
 class Grafo:
     def __init__(self):
         self._adj = {}
@@ -96,3 +146,19 @@ def menor_rota(rede, origem, destino):
     rota.reverse()
     return rota
 
+def dfs(rede, origem):
+    if not rede.grafo.tem_vertice(origem) or not rede.esta_disponivel(origem):
+        return []
+    pilha = Pilha()
+    pilha.empilhar(origem)
+    visitados = {}
+    ordem = []
+    while not pilha.esta_vazia():
+        atual = pilha.desempilhar()
+        if atual not in visitados:
+            visitados[atual] = True
+            ordem.append(atual)
+            for vizinho in rede.vizinhos_disponiveis(atual):
+                if vizinho not in visitados:
+                    pilha.empilhar(vizinho)
+    return ordem
