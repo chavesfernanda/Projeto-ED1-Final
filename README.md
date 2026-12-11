@@ -25,6 +25,8 @@ Dividimos o trabalho para que cada um ficasse com uma parte do código, uma part
 | André | Regra do tema (classe `RedeEquipes`, equipes indisponíveis, vizinhos disponíveis) e o menu | Seções "Como executar" e "Regra aplicada" | Identificador inexistente e origem/destino indisponíveis |
 | Vitor Hugo | Função `bfs()` adaptada e `menor_rota()` (reconstrução do caminho e contagem de contatos) | Seção "Resultados dos cenários" | Cenários 1, 2 e 3 |
 
+----
+
 ## Como executar
 
 É preciso ter o Python 3 instalado. Na pasta do projeto, rode:
@@ -32,8 +34,7 @@ Dividimos o trabalho para que cada um ficasse com uma parte do código, uma part
 ```
 python colaboracao_equipes.py
 ```
-
-(Em Linux/Mac pode ser `python3 colaboracao_equipes.py`.)
+_(Em Linux/Mac pode ser `python3 colaboracao_equipes.py`.)__
 
 Os dados iniciais já estão dentro do código, então o programa começa com a rede pronta. O menu tem as opções:
 
