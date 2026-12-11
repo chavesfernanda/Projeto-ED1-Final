@@ -64,3 +64,35 @@ def criar_rede(classe_rede):
         grafo.adicionar_aresta(a, b)
 
     return classe_rede(grafo)
+
+
+
+
+def bfs(rede, origem):
+    if not rede.grafo.tem_vertice(origem) or not rede.esta_disponivel(origem):
+        return {}
+    fila = Fila()
+    fila.enfileirar(origem)
+    anterior = {origem: None}
+    while not fila.esta_vazia():
+        atual = fila.desenfileirar()
+        for vizinho in rede.vizinhos_disponiveis(atual):
+            if vizinho not in anterior:
+                anterior[vizinho] = atual
+                fila.enfileirar(vizinho)
+    return anterior
+
+
+def menor_rota(rede, origem, destino):
+    anterior = bfs(rede, origem)
+    if destino not in anterior:
+        return None
+
+    rota = []
+    atual = destino
+    while atual is not None:
+        rota.append(atual)
+        atual = anterior[atual]
+    rota.reverse()
+    return rota
+
